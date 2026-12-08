@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>Car Parking World</title>
+<style>
+:root{--bg:#080d18;--panel:#111a2b;--panel2:#172338;--line:#263650;--text:#eef4ff;--muted:#9aabc4;--green:#25d695;--blue:#5aa8ff;--gold:#ffc766}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#173456 0,transparent 36%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0}.wrap{max-width:1180px;margin:auto;padding:18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0 20px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:.3px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--green),#2c83ff);display:grid;place-items:center;color:#07111b;font-size:22px}
+.pill{border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:var(--muted);font-size:12px}
+.hero{background:linear-gradient(110deg,#14263d,#102c35 60%,#1c2946);border:1px solid #2c4962;border-radius:24px;padding:25px;display:grid;grid-template-columns:1.2fr .8fr;gap:16px;overflow:hidden}
+.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:1.5px}.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.04;margin:10px 0}.hero p{color:#b5c6dc;max-width:570px;line-height:1.6}.hero-art{display:grid;place-items:center;font-size:clamp(75px,14vw,145px);filter:drop-shadow(0 20px 20px #0008)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{padding:11px 16px;border-radius:12px;background:var(--green);color:#07131b;font-weight:800}.btn.secondary{background:#243750;color:var(--text);border:1px solid #3a506b}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px}.stat b{font-size:22px;display:block}.stat span,.muted{color:var(--muted);font-size:13px}
+.nav{display:flex;gap:8px;overflow:auto;padding:5px 0 15px}.nav button{white-space:nowrap;padding:10px 14px;border-radius:11px;background:transparent;color:var(--muted);border:1px solid transparent}.nav button.active{background:#17334a;color:var(--green);border-color:#2c5b68}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:12px 0}.section-head h2{margin:0;font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.car{background:linear-gradient(150deg,#18263c,#101827);border:1px solid var(--line);border-radius:17px;overflow:hidden}.car-visual{height:130px;display:grid;place-items:center;font-size:65px;background:radial-gradient(ellipse at center,#294b62,#111a2b 68%)}.car-body{padding:14px}.car-body h3{margin:0 0 5px}.price{color:var(--gold);font-weight:800}.tag{font-size:11px;color:var(--green);background:#12372f;padding:5px 8px;border-radius:99px}
+.profile{display:flex;align-items:center;gap:13px}.avatar{width:54px;height:54px;border-radius:17px;background:linear-gradient(135deg,#2ed6a0,#4188ff);display:grid;place-items:center;font-size:25px;color:#07131b;font-weight:900}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#0c1422;color:var(--text);margin:6px 0 12px}.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:180px}
+.empty{padding:26px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:15px}
+footer{padding:28px 0 10px;color:var(--muted);font-size:12px;text-align:center}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e9fff6;color:#062218;padding:12px 17px;border-radius:12px;font-weight:700;display:none;box-shadow:0 8px 35px #0008}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero-art{display:none}.grid{grid-template-columns:1fr 1fr}.wrap{padding:13px}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:18px}}
+@media(max-width:440px){.grid{grid-template-columns:1fr}.brand{font-size:17px}.pill{font-size:10px}}
+</style>
+</head>
+<body><div class="wrap">
+<header><div class="brand"><div class="logo">CP</div> CAR PARKING WORLD</div><div class="pill">MVP DEMO · 0.1</div></header>
+<section class="hero"><div><div class="eyebrow">YOUR GARAGE. YOUR WORLD.</div><h1>Avtomobil olami<br><span style="color:var(--green)">shu yerdan boshlanadi.</span></h1><p>Car Parking Multiplayer muxlislari uchun virtual garaj, avtomobil profillari va hamjamiyat. Hozir bu sinov versiyasi — ma'lumotlar ushbu qurilmada saqlanadi.</p><div class="actions"><button class="btn" onclick="showTab('garage')">Garajimni ko‘rish</button><button class="btn secondary" onclick="showTab('market')">Bozorni ko‘rish</button></div></div><div class="hero-art">🏎️</div></section>
+<div class="stats"><div class="stat"><b id="carCount">3</b><span>Namunaviy avtomobil</span></div><div class="stat"><b>1,240+</b><span>Hamjamiyat a'zolari*</span></div><div class="stat"><b>0.1</b><span>Loyiha versiyasi</span></div></div>
+<nav class="nav"><button class="active" data-tab="home" onclick="showTab('home')">Bosh sahifa</button><button data-tab="garage" onclick="showTab('garage')">Garaj</button><button data-tab="market" onclick="showTab('market')">Bozor</button><button data-tab="community" onclick="showTab('community')">Hamjamiyat</button><button data-tab="profile" onclick="showTab('profile')">Profilim</button></nav>
+<main id="content"></main>
+<footer>* Bu raqamlar demo maket uchun bezak matni, real foydalanuvchilar statistikasi emas. Car Parking World — mustaqil fan-loyiha, Car Parking Multiplayer ishlab chiquvchilari bilan rasmiy aloqasi yo‘q.</footer>
+</div><div class="toast" id="toast"></div>
+<script>
+const sampleCars=[
+{id:1,name:"BMW M5",year:"2022",power:"625 HP",price:"$85,000",emoji:"🚘",owner:"CPW Garage"},
+{id:2,name:"Nissan GT-R",year:"2021",power:"565 HP",price:"$92,000",emoji:"🏎️",owner:"Street Legends"},
+{id:3,name:"Mercedes-AMG",year:"2023",power:"630 HP",price:"$110,000",emoji:"🚙",owner:"Elite Motors"}
+];
+let cars=JSON.parse(localStorage.getItem("cpw_cars")||"null")||sampleCars;
+let profile=JSON.parse(localStorage.getItem("cpw_profile")||'{"name":"Muhammadali","tag":"@driver_uz","bio":"Car Parking World a’zosi"}');
+let current="home";
+function save(){localStorage.setItem("cpw_cars",JSON.stringify(cars));localStorage.setItem("cpw_profile",JSON.stringify(profile));document.getElementById("carCount").textContent=cars.length}
+function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2300)}
+function showTab(tab){current=tab;document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));render()}
+function carCard(c,owned=false){return `<article class="car"><div class="car-visual">${c.emoji||"🚗"}</div><div class="car-body"><div style="display:flex;justify-content:space-between;gap:6px"><h3>${esc(c.name)}</h3><span class="tag">${owned?"GARAGE":"FOR SALE"}</span></div><div class="muted">${esc(c.year||"—")} · ${esc(c.power||"—")}</div><p class="price">${esc(c.price||"Narx kelishiladi")}</p><div class="muted">${owned?"Mening garajim": "Sotuvchi: "+esc(c.owner||"Demo user")}</div>${owned?`<button class="btn secondary" style="margin-top:12px" onclick="removeCar(${c.id})">Garajdan o‘chirish</button>`:`<button class="btn" style="margin-top:12px" onclick="toast('Bu demo. Haqiqiy savdo hali ulanmagan.')">Batafsil</button>`}</div></article>`}
+function render(){let el=document.getElementById("content");
+if(current==="home"){el.innerHTML=`<div class="section-head"><h2>Platforma imkoniyatlari</h2><span class="muted">MVP 0.1</span></div><div class="grid"><div class="card"><div style="font-size:30px">🚗</div><h3>Virtual garaj</h3><p class="muted">O‘zingiz yoqtirgan avtomobillarni ro‘yxatga qo‘shing.</p></div><div class="card"><div style="font-size:30px">🛒</div><h3>Avto bozor</h3><p class="muted">Demo e’lonlarni ko‘ring. Haqiqiy savdo hozircha mavjud emas.</p></div><div class="card"><div style="font-size:30px">🌍</div><h3>Hamjamiyat</h3><p class="muted">Profil va ijtimoiy tarmoqlaringizni namoyish qiling.</p></div></div><div class="section-head"><h2>Bozordagi avtomobillar</h2><button class="btn secondary" onclick="showTab('market')">Barchasi</button></div><div class="grid">${sampleCars.slice(0,3).map(c=>carCard(c)).join("")}</div>`}
+if(current==="garage"){el.innerHTML=`<div class="section-head"><h2>Mening garajim</h2><span class="muted">${cars.length} ta avtomobil</span></div><div class="panel"><h3>Garajga avtomobil qo‘shish</h3><div class="row"><div><label class="muted">Avtomobil nomi</label><input class="field" id="newName" placeholder="Masalan: Toyota Supra"></div><div><label class="muted">Yili</label><input class="field" id="newYear" placeholder="2022"></div><div><label class="muted">Quvvati</label><input class="field" id="newPower" placeholder="500 HP"></div></div><button class="btn" onclick="addCar()">+ Garajga qo‘shish</button></div><div style="height:14px"></div><div class="grid">${cars.length?cars.map(c=>carCard(c,true)).join(""):'<div class="empty">Garaj hozircha bo‘sh. Birinchi avtomobilingizni qo‘shing.</div>'}</div>`}
+if(current==="market"){el.innerHTML=`<div class="section-head"><h2>Avtomobil bozori</h2><span class="muted">Demo e’lonlar</span></div><div class="panel" style="margin-bottom:14px"><b>Diqqat:</b> Bu sinov maketi. Pul to‘lash, haqiqiy oldi-sotdi va foydalanuvchilararo aloqa yoqilmagan.</div><div class="grid">${sampleCars.map(c=>carCard(c)).join("")}</div>`}
+if(current==="community"){el.innerHTML=`<div class="section-head"><h2>Hamjamiyat</h2><span class="muted">Tanishuv maydoni</span></div><div class="grid"><div class="card"><div class="profile"><div class="avatar">S</div><div><b>Street Legends</b><div class="muted">@street_legends · Creator</div></div></div><p class="muted">Drift va tuning ishqibozlari.</p></div><div class="card"><div class="profile"><div class="avatar">E</div><div><b>Elite Motors</b><div class="muted">@elite_motors · Business</div></div></div><p class="muted">Virtual avtomobil kolleksiyasi.</p></div><div class="card"><div class="profile"><div class="avatar">U</div><div><b>Uz Drivers</b><div class="muted">@uz_drivers · Community</div></div></div><p class="muted">O‘zbekiston haydovchilari.</p></div></div>`}
+if(current==="profile"){el.innerHTML=`<div class="section-head"><h2>Mening profilim</h2><span class="muted">Qurilmada saqlanadi</span></div><div class="panel"><div class="profile" style="margin-bottom:18px"><div class="avatar">${esc((profile.name||"U").charAt(0).toUpperCase())}</div><div><b>${esc(profile.name)}</b><div class="muted">${esc(profile.tag)}</div></div></div><label class="muted">Ismingiz</label><input class="field" id="pName" value="${esc(profile.name)}"><label class="muted">Username</label><input class="field" id="pTag" value="${esc(profile.tag)}"><label class="muted">Bio</label><input class="field" id="pBio" value="${esc(profile.bio)}"><button class="btn" onclick="saveProfile()">Profilni saqlash</button></div>`}
+}
+function addCar(){let n=document.getElementById("newName").value.trim();if(!n){toast("Avtomobil nomini kiriting");return}cars.push({id:Date.now(),name:n,year:document.getElementById("newYear").value,power:document.getElementById("newPower").value,price:"Narx belgilanmagan",emoji:"🚗"});save();render();toast("Avtomobil garajga qo‘shildi")}
+function removeCar(id){cars=cars.filter(c=>c.id!==id);save();render();toast("Avtomobil garajdan o‘chirildi")}
+function saveProfile(){profile={name:document.getElementById("pName").value.trim()||"Driver",tag:document.getElementById("pTag").value.trim(),bio:document.getElementById("pBio").value.trim()};save();render();toast("Profil saqlandi")}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+save();render();
+</script></body></html>
